@@ -270,6 +270,9 @@ plant3d-plugin/src/    .NET plugin (MCPPLANTDISPATCH): PidOps, OpcOps, UtilOps, 
 docs/pid-native.md     field guide
 ```
 
+Roadmap, in Portuguese: [FERRAMENTAS_PROPOSTAS.md](FERRAMENTAS_PROPOSTAS.md) — what is implemented
+and what is still proposed.
+
 ## Credits
 
 Built on the MIT-licensed [autocadplant3d-mcp](https://github.com/Romeraaa/autocadplant3d-mcp)
