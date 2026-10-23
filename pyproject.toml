@@ -1,9 +1,10 @@
 [project]
-name = "autocad-mcp"
-version = "3.0.0"
-description = "MCP server for AutoCAD LT automation and headless DXF generation"
+name = "autocad-plant3d-mcp"
+version = "3.2.0"
+description = "MCP server for AutoCAD Plant 3D: native P&ID authoring and checks through the Plant 3D .NET API, plus AutoCAD and Plant 3D project tools"
 readme = "README.md"
 license = "MIT"
+authors = [{ name = "Eduardo Mariola" }]
 requires-python = ">=3.10"
 dependencies = [
     "mcp[cli]>=1.2.1,<2.0",
@@ -15,6 +16,10 @@ dependencies = [
     "openpyxl>=3.1",
     "pymupdf>=1.24",
 ]
+
+[project.urls]
+Homepage = "https://github.com/Eduardo-Mariola/autocad-plant3d-mcp"
+Repository = "https://github.com/Eduardo-Mariola/autocad-plant3d-mcp"
 
 [project.optional-dependencies]
 dev = [
