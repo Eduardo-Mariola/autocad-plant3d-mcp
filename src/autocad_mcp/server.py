@@ -1,7 +1,7 @@
 """AutoCAD MCP Server v3.1 — consolidated tools with operation dispatch.
 
 Tools: drawing, entity, layer, block, annotation, pid, view, system, plant3d,
-specgen, pnid.
+specgen, pnid, pid_native, pid_qa.
 """
 
 from __future__ import annotations
@@ -1308,6 +1308,15 @@ async def pnid(
     to_attach = [(f, _mime_for(f)) for f in (result.get("files") or [])]
     # Auto-created temp dir must not survive the call: attach (reads files) then delete.
     return attach_files_with_cleanup(result, to_attach, max_bytes, temp_dir)
+
+
+# ==========================================================================
+# 12-13. pid_native / pid_qa — native Plant 3D P&ID authoring and checks
+# ==========================================================================
+
+from autocad_mcp.pid_native.tools import register as _register_pid_native  # noqa: E402
+
+_register_pid_native(mcp)
 
 
 # ==========================================================================
