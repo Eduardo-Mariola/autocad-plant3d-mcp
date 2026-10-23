@@ -93,6 +93,56 @@ namespace PlantMcpDispatch
                     return DoUnisolate(cmd.Params);
                 case "pnid_probe":
                     return DoPnidProbe(cmd.Params);
+                case "open_project":
+                    return PidOps.OpenProject(cmd.Params);
+                case "project_info":
+                    return PidOps.ProjectInfo();
+                case "set_props":
+                    return PidOps.SetProps(cmd.Params);
+                case "add_drawing":
+                    return PidOps.AddDrawing(cmd.Params);
+                case "asset_info":
+                    return OpcOps.AssetInfo(cmd.Params);
+                case "dwg_assets":
+                    return OpcOps.DwgAssets(cmd.Params);
+                case "add_offpage":
+                    return OpcOps.AddOffPage(cmd.Params);
+                case "add_line":
+                    return OpcOps.AddLine(cmd.Params);
+                case "move_entity":
+                    return OpcOps.MoveEntity(cmd.Params);
+                case "set_vertices":
+                    return OpcOps.SetVertices(cmd.Params);
+                case "opc_connect":
+                    return OpcOps.OpcConnect(cmd.Params);
+                case "opc_status":
+                    return OpcOps.OpcStatus(cmd.Params);
+                case "add_cvalve":
+                    return UtilOps.AddControlValve(cmd.Params);
+                case "new_group":
+                    return UtilOps.NewLineGroup(cmd.Params);
+                case "add_line_g":
+                    return UtilOps.AddLineInGroup(cmd.Params);
+                case "save_doc":
+                    return UtilOps.SaveDoc(cmd.Params);
+                case "open_doc":
+                    return UtilOps.OpenDoc(cmd.Params);
+                case "add_asset":
+                    return UtilOps.AddAsset(cmd.Params);
+                case "erase":
+                    return UtilOps.Erase(cmd.Params);
+                case "assign_groups":
+                    return UtilOps.AssignGroups(cmd.Params);
+                case "remove_drawing":
+                    return UtilOps.RemoveDrawing(cmd.Params);
+                case "own_asset":
+                    return UtilOps.OwnAsset(cmd.Params);
+                case "clone_blocks":
+                    return AnnotOps.CloneBlocks(cmd.Params);
+                case "add_annotation":
+                    return AnnotOps.AddAnnotation(cmd.Params);
+                case "check_annotation":
+                    return AnnotOps.CheckAnnotation(cmd.Params);
                 default:
                     throw new InvalidOperationException($"Comando no soportado: '{cmd.Command}'.");
             }

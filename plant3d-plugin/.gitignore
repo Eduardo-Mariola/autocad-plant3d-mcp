@@ -1,3 +1,6 @@
 # Salida de compilacion .NET
 bin/
 obj/
+
+# Backups manuais do projeto
+*.csproj.bak*
