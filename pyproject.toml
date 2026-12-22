@@ -1,6 +1,6 @@
 [project]
 name = "autocad-plant3d-mcp"
-version = "1.0.0"
+version = "1.1.0"
 description = "MCP server for AutoCAD Plant 3D: native P&ID authoring and checks through the Plant 3D .NET API, plus AutoCAD and Plant 3D project tools"
 readme = "README.md"
 license = "MIT"
@@ -16,6 +16,9 @@ dependencies = [
     "openpyxl>=3.1",
     "pymupdf>=1.24",
 ]
+
+[project.scripts]
+plant3d-3d = "autocad_mcp.plant3d_3d.cli:main"
 
 [project.urls]
 Homepage = "https://github.com/Eduardo-Mariola/autocad-plant3d-mcp"

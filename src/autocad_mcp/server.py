@@ -1,7 +1,7 @@
 """AutoCAD MCP Server v3.1 — consolidated tools with operation dispatch.
 
 Tools: drawing, entity, layer, block, annotation, pid, view, system, plant3d,
-specgen, pnid, pid_native, pid_qa.
+specgen, pnid, pid_native, pid_qa, plant3d_3d.
 """
 
 from __future__ import annotations
@@ -1317,6 +1317,53 @@ async def pnid(
 from autocad_mcp.pid_native.tools import register as _register_pid_native  # noqa: E402
 
 _register_pid_native(mcp)
+
+
+# ==========================================================================
+# 14. plant3d_3d — 3D model (structure, equipment, column platforms, pipes)
+# ==========================================================================
+
+
+@mcp.tool(annotations={"title": "Plant 3D 3D model (Bz3d plugin)", "readOnlyHint": False})
+@_safe("plant3d_3d")
+async def plant3d_3d(operation: str, data: dict | None = None) -> str:
+    """Build the 3D model from a plan file in ONE call (no per-object round trips).
+
+    Plan first (layout from the approved drawing, patents, photos, P&ID), write the plan JSON
+    (see examples/plano_coluna_ilhas.json, docs/plant3d-3d.md), then run it. The same runs from a
+    shell: ``plant3d-3d run plano.json``.
+
+    Operations:
+        check   {plano}                    validate the plan offline
+        run     {plano, steps?}            run the plan; steps from estrutura equipamentos ilhas tubos liga cores salvar
+        op      {op, params?, doc?}        one plugin op (ping, list, eq_cats, eq_trim, ports, liga, save, command...)
+        normas  {}                         NBR 6493 pipe colors, service map and layout rules
+    """
+    import asyncio
+    import io
+    from contextlib import redirect_stdout
+
+    from autocad_mcp.plant3d_3d import cli, ipc, normas, plano
+
+    data = data or {}
+    if operation == "normas":
+        return _json({"NBR6493": normas.NBR6493, "servico": normas.SERVICO, "tutorial": normas.TUTORIAL,
+                      "NBR7195": normas.NBR7195, "regras": normas.REGRAS})
+    if operation == "check":
+        return _json({"erros": cli._check(plano.carrega(data["plano"]))})
+    if operation == "op":
+        r = await asyncio.to_thread(ipc.call, data["op"], data.get("params") or {}, data.get("doc"))
+        return _json(r)
+    if operation == "run":
+        out = io.StringIO()
+
+        def go():
+            with redirect_stdout(out):
+                return cli.main(["run", data["plano"], *data.get("steps", [])])
+
+        rc = await asyncio.to_thread(go)
+        return _json({"rc": rc, "log": out.getvalue()[-8000:]})
+    return _json({"error": f"Unknown plant3d_3d operation: {operation}"})
 
 
 # ==========================================================================

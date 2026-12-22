@@ -365,3 +365,28 @@ Para recompilar el plugin hay que CERRAR AutoCAD antes (NETLOAD bloquea `bin/Rel
 
 > El historial de implementación operación por operación (fechas, conteos de tests, commits,
 > cifras validadas en AIR LIQUIDE HUELVA) vive en la memoria del proyecto, no aquí.
+
+## Equipamento 3D: colunas, trims e plataformas com escada
+
+Um equipamento do Plant 3D (`ACPPEQUIPMENT`) é um `EquipmentType` com uma lista ordenada de categorias,
+as primitivas e os trims. Numa coluna vertical a ordem é: `EQTORISPHERICHEAD`, `EQCYLINDER` (D, H),
+`EQTORISPHERICHEAD`, `EQ_ACC_SKIRT` (H = altura da saia). As primitivas disponíveis vêm de
+`EquipmentPrimitives.GetPrimitives()`; os trims são as chaves `EQ_ACC_*`: PLATFORM, SKIRT, SADDLE, LUG, LEG,
+STIFFENINGRING e BODYFLANGE.
+
+**Ler e alterar sem recriar** (o bocal continua ligado aos tubos):
+`EquipmentHelper.RetrieveEquipmentFromInstance(ObjectId, true)` → mexer em `eqt.Categories` →
+`EquipmentHelper.UpdateEquipmentEntity(ObjectId, eqt, null, 1.0)`. As ops `eq_cats`, `eq_trim` e `eq_def`
+do plugin Bz3d (`bz3d-plugin/src/EqOps.cs`) fazem isso.
+
+**Plataforma circular com escada de marinheiro** (`EQ_ACC_PLATFORM`, unidades do projeto, aqui polegadas):
+- Inserir logo após o cilindro (índice do cilindro + 1). No fim da lista ela é posicionada abaixo da saia.
+- `UPDOWN_T=0` circular; `A1` = ângulo inicial; `A2` = varredura (360 gera um disco degenerado; use 335, que deixa um vão de 25° centrado na escada);
+  `G` = folga do casco; `W` = largura; `H` = elevação a partir da base do cilindro; `D` = diâmetro do casco
+  (obrigatório); `NoS`/`A4` = suportes.
+- Escada: `UPDOWN_LD=0` cria a escada; `A3` = ângulo absoluto (CCW a partir de +X); `H1` = altura que a escada
+  desce desde a plataforma; `UPDOWN_LAT` 0=Vessel (degraus tangentes ao anel, gaiola para fora), 1/2 = lado direito/esquerdo da plataforma; `G1` = distância escada–casco (com G1 dentro do anel, ex. 800 mm, o trim abre o guarda-corpo na largura da escada e dá saída de frente; na borda externa o guarda-corpo fecha a saída); `O` não tem efeito com LAT=0. Para ilhas empilhadas, alterne `A3` (0, +40, −40, +80…) para as escadas não ficarem uma sobre a outra.
+- `MemberSetting` (ex. `;;AISC;C;C4x4.5;ASTM;A242;;0`) e `LadderSetting` (uma string longa com gaiola e degraus)
+  precisam ser preenchidos com o que a tela Create Equipment grava; vazios geram geometria incompleta.
+- Boa prática (NR-12): lances de no máximo 3 m, uma plataforma por lance e a escada de cada lance girada em
+  relação à anterior, nunca uma sobre a outra.

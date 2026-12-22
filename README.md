@@ -55,6 +55,10 @@ MCP tools (`pid_native`, `pid_qa`), a plugin with 27 new commands and a field gu
   AutoCAD, or headless DXF with ezdxf)
 - **Plant 3D 3D-piping queries** (`plant3d`): line list, BOM, valves, instruments, welds, bolts and
   gaskets, pipe length, spec validation, equipment, exports
+- **3D model from a plan file** (`plant3d_3d` tool and `plant3d-3d` CLI, plugin `bz3d-plugin`):
+  steel, equipment, column platforms every <= 3 m as native trims (360° ring, ladder with cage),
+  pipes with nozzle connection (`liga`) and NBR 6493 colors. The LLM writes the plan once; a script
+  runs it with no tool round trip per object. See [docs/plant3d-3d.md](docs/plant3d-3d.md)
 
 ## Requirements
 
@@ -158,6 +162,11 @@ uv run python -m autocad_mcp
 - `specgen` — Plant 3D specs/catalogs from a piping-class spreadsheet
 - `pnid` — line list extracted from P&IDs in PDF
 - `pid` — schematic P&ID symbols for AutoCAD LT (CTO library)
+
+#### `plant3d_3d` — 3D model (operations)
+- `check`, `run` (plan JSON: `estrutura`, `equipamentos`, `ilhas`, `tubos`, `liga`, `cores`, `salvar`)
+- `op` (any Bz3d plugin op), `normas` (NBR 6493 colors, service map, layout rules)
+- Same from a shell: `plant3d-3d start | check | run | op | ilhas | cores`
 
 ### Example data
 

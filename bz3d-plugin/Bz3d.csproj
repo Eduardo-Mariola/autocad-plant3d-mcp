@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Bz3d: modelagem 3D (estrutura, solidos) do Plant 3D por arquivo JSON em C:\temp.
+       Versao no nome do assembly e do comando: permite carregar uma versao nova sem fechar o AutoCAD.
+       dotnet build -c Release -p:Ver=2  -> bin\Release\Bz3d_v2.dll, comando BZ3D_V2 -->
+  <PropertyGroup>
+    <Ver Condition="'$(Ver)' == ''">1</Ver>
+    <AcadDir>C:\Program Files\Autodesk\AutoCAD 2027</AcadDir>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>Bz3d_v$(Ver)</AssemblyName>
+    <RootNamespace>Bz3d</RootNamespace>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <MSBuildWarningsAsMessages>MSB3277</MSBuildWarningsAsMessages>
+    <DefineConstants>$(DefineConstants);V$(Ver)</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup><Compile Include="src\**\*.cs" /><Compile Include="$(IntermediateOutputPath)Versao.g.cs" /></ItemGroup>
+  <!-- o nome do comando acompanha a versao: BZ3D_V$(Ver) -->
+  <Target Name="GeraVersao" BeforeTargets="CoreCompile">
+    <WriteLinesToFile File="$(IntermediateOutputPath)Versao.g.cs" Overwrite="true"
+      Lines="namespace Bz3d { internal static class Versao { public const string CMD = &quot;BZ3D_V$(Ver)&quot;%3B } }" />
+  </Target>
+  <ItemGroup>
+    <Reference Include="accoremgd"><HintPath>$(AcadDir)\accoremgd.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="acdbmgd"><HintPath>$(AcadDir)\acdbmgd.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="acmgd"><HintPath>$(AcadDir)\acmgd.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="PnP3dStructureObjectsMgd"><HintPath>$(AcadDir)\PLNT3D\PnP3dStructureObjectsMgd.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="PnPProjectManagerMgd"><HintPath>$(AcadDir)\PLNT3D\PnPProjectManagerMgd.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="PnP3dPipeUI"><HintPath>$(AcadDir)\PLNT3D\PnP3dPipeUI.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="PnP3dACPUtils"><HintPath>$(AcadDir)\PLNT3D\PnP3dACPUtils.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="PnP3dDataLinkManager"><HintPath>$(AcadDir)\PnP3dDataLinkManager.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="PnPDataLinks"><HintPath>$(AcadDir)\PnPDataLinks.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="PnPDataObjects"><HintPath>$(AcadDir)\PnPDataObjects.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="PnP3dPartsRepository"><HintPath>C:\Program Files\Autodesk\AutoCAD 2027\PnP3dPartsRepository.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="PnP3dObjectsMgd"><HintPath>$(AcadDir)\PLNT3D\PnP3dObjectsMgd.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
